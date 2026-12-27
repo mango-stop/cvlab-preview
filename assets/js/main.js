@@ -163,3 +163,93 @@
     if (ev.key === 'Escape' && open.length) open[open.length - 1](false);
   });
 })();
+
+// mark a section heading (or the seminar toolbar) while it is pinned under the site header
+(function () {
+  var heads = document.querySelectorAll('.home .section > .wrap > .section-head, .section > .wrap .block > .sub-h, .section > .wrap > .toolbar');
+  if (!heads.length || !('IntersectionObserver' in window)) return;
+  var observers = {};
+  [].forEach.call(heads, function (h) {
+    var cs = getComputedStyle(h), top = parseInt(cs.top, 10);
+    if (cs.position !== 'sticky' || isNaN(top)) return;
+    // each pin offset needs its own observer: the line sits 1px below where the element sticks
+    var io = observers[top] || (observers[top] = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var stuck = e.isIntersecting && e.intersectionRatio < 1 && e.boundingClientRect.top <= e.rootBounds.top + 1;
+        e.target.classList.toggle('is-stuck', stuck);
+      });
+    }, { rootMargin: '-' + (top + 1) + 'px 0px 0px 0px', threshold: [0, 1] }));
+    io.observe(h);
+  });
+})();
+
+// seminars: titles are cut to one line, so keep the full text available on hover
+[].forEach.call(document.querySelectorAll('.sem > summary h3'), function (h) { h.title = h.textContent.trim(); });
+
+// member pages: a long publication list shows the first 5 with a toggle for the rest
+(function () {
+  if (!document.querySelector('.profile')) return;
+  var SHOW = 5, MIN = 8;
+  [].forEach.call(document.querySelectorAll('.block'), function (block) {
+    var n = block.querySelectorAll(':scope > .pub').length;
+    if (n < MIN) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn btn-line fold-btn';
+    function set(folded) {
+      block.classList.toggle('is-folded', folded);
+      btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+      btn.textContent = folded ? '논문 ' + (n - SHOW) + '편 더 보기' : '접기';
+    }
+    btn.addEventListener('click', function () {
+      var folding = !block.classList.contains('is-folded');
+      set(folding);
+      if (folding) block.scrollIntoView({ block: 'start' });
+    });
+    set(true);
+    block.appendChild(btn);
+  });
+})();
+
+// news: search box + pages of N rows (data-paged="N"); the page number lives in the address as #p2
+(function () {
+  var list = document.querySelector('.rows[data-paged]');
+  if (!list) return;
+  var SIZE = parseInt(list.getAttribute('data-paged'), 10) || 20;
+  var rows = [].slice.call(list.children);
+  var wrap = list.parentNode;
+  var search = wrap.querySelector('.search');
+  var empty = wrap.querySelector('[data-empty]');
+  var pager = wrap.querySelector('.pager');
+  var m = /^#p(\d+)$/.exec(location.hash);
+  var page = m ? parseInt(m[1], 10) : 1;
+
+  function btn(label, target, opts) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    if (opts && opts.name) b.setAttribute('aria-label', opts.name);
+    if (opts && opts.current) b.setAttribute('aria-current', 'page');
+    else if (opts && opts.off) b.disabled = true;
+    else b.addEventListener('click', function () { page = target; render(true); });
+    return b;
+  }
+  function render(jump) {
+    var q = search ? search.value.trim().toLowerCase() : '';
+    var hits = rows.filter(function (r) { return !q || r.textContent.toLowerCase().indexOf(q) !== -1; });
+    var pages = Math.max(1, Math.ceil(hits.length / SIZE));
+    page = Math.min(Math.max(1, page), pages);
+    rows.forEach(function (r) { r.hidden = true; });
+    hits.slice((page - 1) * SIZE, page * SIZE).forEach(function (r) { r.hidden = false; });
+    if (empty) empty.hidden = hits.length !== 0;
+    if (pager) {
+      pager.textContent = '';
+      pager.hidden = hits.length === 0;
+      if (pages > 1) pager.appendChild(btn('←', page - 1, { name: '이전 페이지', off: page === 1 }));
+      for (var i = 1; i <= pages; i++) pager.appendChild(btn(String(i), i, { name: i + '페이지', current: i === page }));
+      if (pages > 1) pager.appendChild(btn('→', page + 1, { name: '다음 페이지', off: page === pages }));
+    }
+    try { history.replaceState(null, '', page > 1 ? '#p' + page : location.pathname + location.search); } catch (e) {}
+    if (jump) wrap.scrollIntoView({ block: 'start' });
+  }
+  if (search) search.addEventListener('input', function () { page = 1; render(false); });
+  render(false);
+})();
