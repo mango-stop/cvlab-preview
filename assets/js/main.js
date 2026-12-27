@@ -195,16 +195,22 @@
     if (n < MIN) return;
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'btn btn-line fold-btn';
+    // a second, small toggle sits in the sticky heading so it is always within reach
+    var head = block.querySelector(':scope > .sub-h'), top = null;
+    if (head) { top = document.createElement('button'); top.type = 'button'; top.className = 'fold-top'; }
     function set(folded) {
       block.classList.toggle('is-folded', folded);
       btn.setAttribute('aria-expanded', folded ? 'false' : 'true');
       btn.textContent = folded ? '논문 ' + (n - SHOW) + '편 더 보기' : '접기';
+      if (top) { top.setAttribute('aria-expanded', folded ? 'false' : 'true'); top.textContent = folded ? '전체 보기' : '접기'; }
     }
-    btn.addEventListener('click', function () {
+    function toggle() {
       var folding = !block.classList.contains('is-folded');
       set(folding);
       if (folding) block.scrollIntoView({ block: 'start' });
-    });
+    }
+    btn.addEventListener('click', toggle);
+    if (top) { top.addEventListener('click', toggle); head.appendChild(top); }
     set(true);
     block.appendChild(btn);
   });

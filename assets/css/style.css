@@ -654,6 +654,11 @@ body > main { flex: 1 0 auto; }
 .fold-btn { margin-top: 22px; }
 .fold-btn::after { content: " ↓"; }
 .fold-btn[aria-expanded="true"]::after { content: " ↑"; }
+.fold-top { margin-left: auto; align-self: center; padding: 6px 0 6px 12px; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.fold-top:hover { color: var(--accent); }
+.fold-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.fold-top::after { content: " ↓"; }
+.fold-top[aria-expanded="true"]::after { content: " ↑"; }
 @media (prefers-reduced-motion: reduce) { :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block > .sub-h { transition: none; } }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block { scroll-margin-top: 76px; }
 
@@ -734,3 +739,33 @@ main img.is-loaded { animation: img-in .35s ease both; }
 @keyframes img-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes img-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { main img.is-loading, main img.is-loaded { animation: none; } }
+
+/* publications: each year is a toned band, same three tones as the other pages */
+[data-filterable] > .year-group {
+  margin: 0; padding: clamp(32px, 4.5vw, 46px) 0; border-top: 0;
+  background: var(--sec-bg, var(--bg));
+  box-shadow: 0 0 0 100vmax var(--sec-bg, var(--bg)); clip-path: inset(0 -100vmax);
+}
+[data-filterable] > .year-group:nth-child(1 of .year-group:not([hidden])) { padding-top: 6px; }
+[data-filterable] > .year-group:nth-child(3n+2 of .year-group:not([hidden])) { --sec-bg: var(--surface); }
+[data-filterable] > .year-group:nth-child(3n+3 of .year-group:not([hidden])) { --sec-bg: var(--accent-soft); --line: color-mix(in srgb, var(--accent) 20%, transparent); }
+.section:has([data-filterable] > .year-group), .block:has(> [data-filterable] > .year-group) { padding-bottom: 0; }
+[data-filterable]:has(> .year-group) ~ .empty:not([hidden]) { padding-bottom: 64px; }
+
+/* member detail pages: no tones, just a rule between blocks */
+main:has(.profile) .section.section > .wrap.wrap > .block:nth-child(n of .block:not([hidden])) { --sec-bg: initial; --line: inherit; }
+main:has(.profile) .section > .wrap > .block + .block { border-top: 1px solid var(--line); }
+main:has(.profile) .section:has(> .wrap > .block ~ .block) { padding-bottom: clamp(36px, 5vw, 52px); }
+
+/* phone menu: unrolls downward from the header, rolls back up on close */
+@media (max-width: 900px) {
+  .nav {
+    display: flex; visibility: hidden; pointer-events: none;
+    clip-path: inset(0 0 100% 0); opacity: .4;
+    transition: clip-path .32s cubic-bezier(.3, .7, .2, 1), opacity .24s ease, visibility 0s linear .32s;
+  }
+  .nav.open { visibility: visible; pointer-events: auto; clip-path: inset(0 0 -1px 0); opacity: 1; transition-delay: 0s; }
+  .nav a { transform: translateY(-6px); transition: transform .32s cubic-bezier(.3, .7, .2, 1); }
+  .nav.open a { transform: none; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .nav, .nav a { transition: none; } }
