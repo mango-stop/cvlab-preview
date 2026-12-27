@@ -724,17 +724,13 @@ body > main { flex: 1 0 auto; }
 .popup-foot .popup-close:hover { background: var(--ink); color: var(--bg); }
 .popup :is(button, a):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
-/* ---------- header menu: one highlight that slides between items (leading edge first, trailing edge catching up) ---------- */
-@media (min-width: 901px) {
-  .nav.has-ink { position: relative; isolation: isolate; }
-  .nav.has-ink a[data-t]:hover { background: none; color: var(--accent); }
-  .nav-ink {
-    position: absolute; z-index: -1; top: 50%; height: 34px; translate: 0 -50%; left: 0; right: 100%;
-    background: var(--accent-soft); border-radius: 4px; pointer-events: none; opacity: 0;
-    transition: left var(--ink-l, .6s) cubic-bezier(.45, 0, .15, 1), right var(--ink-r, .6s) cubic-bezier(.45, 0, .15, 1), opacity .2s ease;
-  }
-  .nav-ink.on { opacity: 1; }
-  .nav-ink.snap { transition: none; }
+/* ---------- images: grey placeholder with a slow shimmer while loading, then a short fade-in ---------- */
+main img.is-loading {
+  background: linear-gradient(100deg, var(--line) 35%, color-mix(in srgb, var(--line) 55%, var(--surface)) 50%, var(--line) 65%) 0 0 / 300% 100%;
+  animation: img-shimmer 1.4s linear infinite; color: transparent;
 }
-@media (max-width: 900px) { .nav-ink { display: none; } }
-@media (prefers-reduced-motion: reduce) { .nav-ink { transition: opacity .2s ease; } }
+.prose img.is-loading { min-height: 220px; width: 100%; }
+main img.is-loaded { animation: img-in .35s ease both; }
+@keyframes img-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes img-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { main img.is-loading, main img.is-loaded { animation: none; } }
