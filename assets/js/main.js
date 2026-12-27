@@ -212,7 +212,7 @@
     btn.addEventListener('click', toggle);
     if (top) { top.addEventListener('click', toggle); head.appendChild(top); }
     set(true);
-    block.appendChild(btn);
+    if (!top) block.appendChild(btn);   // the bottom button is only a fallback when there is no heading
   });
 })();
 
