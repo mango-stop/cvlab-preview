@@ -253,3 +253,54 @@
   if (search) search.addEventListener('input', function () { page = 1; render(false); });
   render(false);
 })();
+
+// header menu: the highlight moves only on a click. It starts toward the clicked item and carries over to
+// the next page (the position is remembered for one navigation), so it reads as moving, not blinking.
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav) return;
+  var links = [].slice.call(nav.querySelectorAll('a[data-t]'));
+  if (!links.length) return;
+  var current = nav.querySelector('a[data-t][aria-current="page"]');
+  var ink = document.createElement('span');
+  ink.className = 'nav-ink'; ink.setAttribute('aria-hidden', 'true');
+  nav.insertBefore(ink, nav.firstChild);
+  nav.classList.add('has-ink');
+  var at = null; // {l, r} the highlight's current edges, in px from the menu's left / right
+
+  function edges(a) { return { l: a.offsetLeft, r: nav.clientWidth - a.offsetLeft - a.offsetWidth }; }
+  function put(pos, snap) {
+    if (snap) ink.classList.add('snap');
+    else if (at) {
+      // the edge in the direction of travel moves first, the other one follows: a short stretch
+      var right = pos.l > at.l;
+      ink.style.setProperty('--ink-l', right ? '.78s' : '.58s');
+      ink.style.setProperty('--ink-r', right ? '.58s' : '.78s');
+    }
+    ink.style.left = pos.l + 'px'; ink.style.right = pos.r + 'px';
+    at = pos;
+    if (snap) { void ink.offsetWidth; ink.classList.remove('snap'); }
+  }
+  function show(a, snap) { if (a) { put(edges(a), snap); ink.classList.add('on'); } else ink.classList.remove('on'); }
+
+  var from = null;
+  try { from = JSON.parse(sessionStorage.getItem('cvlab.nav')); sessionStorage.removeItem('cvlab.nav'); } catch (e) {}
+  if (from && current && typeof from.l === 'number' && Date.now() - (from.t || 0) < 8000) {
+    put({ l: from.l, r: from.r }, true); ink.classList.add('on');
+    setTimeout(function () { show(current); }, 120); // after the first paint at the old position
+  } else show(current, true);
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function () { show(a); });
+  });
+  // the logo goes to the first menu item (About): start toward it the same way a menu click does
+  var brand = document.querySelector('.site-header .brand');
+  if (brand) brand.addEventListener('click', function () { if (current && current !== links[0]) show(links[0]); });
+  // whichever link leaves this page (menu, logo, a link in the text), the next page starts the highlight from here
+  var home = current ? edges(current) : null;
+  window.addEventListener('pagehide', function () {
+    if (!home) return;
+    try { sessionStorage.setItem('cvlab.nav', JSON.stringify({ l: home.l, r: home.r, t: Date.now() })); } catch (e) {}
+  });
+  window.addEventListener('resize', function () { if (ink.classList.contains('on') && current) { show(current, true); home = edges(current); } });
+})();
