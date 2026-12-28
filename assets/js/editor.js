@@ -118,7 +118,9 @@
       { k: 'position', l: '현 소속', hint: '예: ETRI(2026)', only: ['alumni'] },
       { k: 'photo', l: '사진', t: 'image' }, { k: 'research', l: '연구 주제 (한 줄)' },
       { k: 'interests', l: '관심 분야', t: 'tags', hint: '쉼표로 구분' }, { k: 'bio', l: '소개글', t: 'area' },
-      { k: 'email', l: '이메일' }, { k: 'links', l: '링크', t: 'links', hint: '한 줄에 하나씩: 이름 | 주소  (예: GitHub | https://github.com/…)' },
+      { k: 'email', l: '이메일' },
+      { k: 'scholar', l: 'Google Scholar 주소', hint: '적으면 Members 목록에 "논문 목록 (Google Scholar)" 링크가 생깁니다. 예: https://scholar.google.com/citations?user=…' },
+      { k: 'links', l: '링크', t: 'links', hint: '한 줄에 하나씩: 이름 | 주소  (예: GitHub | https://github.com/…)' },
       { k: 'aliases', l: '논문 저자명 표기', t: 'tags', hint: '쉼표로 구분. 여기 적힌 이름이 논문 저자에 있으면 프로필에 논문이 붙습니다.' }] },
     popup: { label: '팝업 공지', fields: [
       { k: 'title', l: '제목', req: true, dflt: '공지', hint: '팝업 창 윗줄과 관리 목록에 표시됩니다. 비워 두면 "공지"로 저장됩니다.' },

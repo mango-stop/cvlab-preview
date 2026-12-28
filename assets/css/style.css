@@ -769,3 +769,9 @@ main:has(.profile) .section:has(> .wrap > .block ~ .block) { padding-bottom: cla
   .nav.open a { transform: none; }
 }
 @media (max-width: 900px) and (prefers-reduced-motion: reduce) { .nav, .nav a { transition: none; } }
+
+/* Members list: Google Scholar link under the name (sits outside the card link) */
+.roster li > .cnt { margin: -9px 0 13px 72px; }
+.roster .cnt a, .prof .cnt a { color: var(--accent); display: inline; padding: 0; }
+.roster .cnt a:hover, .prof .cnt a:hover { text-decoration: underline; }
+.prof .cnt { margin-top: 8px; }
