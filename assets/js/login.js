@@ -1,8 +1,7 @@
 // Login page.
 // 1) "GitHub 계정으로 로그인": opens GitHub's approval window through the lab's small relay
 //    (tools/oauth-worker), which hands back an access token for the signed-in account.
-// 2) Fallback: paste a personal access token.
-// Either way we then ask GitHub whether that account may write to the homepage repository,
+// We then ask GitHub whether that account may write to the homepage repository,
 // and only then remember the token in this browser so the in-page editor can save.
 (function () {
   var meta = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.content : ''; };
@@ -16,7 +15,7 @@
   var box = document.getElementById('login');
   if (!box) return;
   var q = function (s) { return box.querySelector(s); };
-  var auth = null, useToken = false;
+  var auth = null;
   try { auth = JSON.parse(localStorage.getItem('cvlab.auth')); } catch (e) {}
   if (PREVIEW) auth = null;
 
@@ -24,10 +23,9 @@
     var signedOut = !LOCAL && !auth && !!REPO;
     q('.login-local').hidden = !(LOCAL && !auth);
     q('.login-oauth').hidden = !(signedOut && AUTH);
-    q('.login-form').hidden = !(signedOut && (!AUTH || useToken));
+    q('[data-noauth]').hidden = !(signedOut && !AUTH);
     q('.login-done').hidden = !auth;
     q('[data-norepo]').hidden = !(!LOCAL && !auth && !REPO);
-    if (DEMO) q('.login-oauth .alt').hidden = true;
     if (auth) q('[data-who]').textContent = auth.local ? '로컬 미리보기' : (auth.name || auth.login);
   }
   function enter(a) {
@@ -76,15 +74,6 @@
     try { origin = new URL(AUTH).origin; } catch (e) { return; }
     if (ev.origin !== origin || !ev.data || ev.data.type !== 'cvlab-auth' || !ev.data.token) return;
     verify(ev.data.token, sayIn('.login-oauth'));
-  });
-  q('[data-use-token]').addEventListener('click', function () { useToken = !useToken; show(); if (useToken) q('#token').focus(); });
-
-  // token fallback
-  q('.login-form').addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var say = sayIn('.login-form');
-    say('');
-    verify(q('#token').value.trim(), say);
   });
 
   q('[data-local]').addEventListener('click', function () { enter({ local: true }); });

@@ -796,3 +796,5 @@ main:has(.profile) .section:has(> .wrap > .block ~ .block) { padding-bottom: cla
 }
 main:has(.profile) .section > .wrap > .block::before { content: none; }
 .login .hint { margin: 14px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.site-footer .copy .built { float: right; }
+@media (max-width: 560px) { .site-footer .copy .built { float: none; display: block; margin-top: 4px; } }
