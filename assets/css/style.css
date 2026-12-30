@@ -1,6 +1,7 @@
 /* Computer Vision Laboratory — Changwon National University */
 :root {
-  --bg: #e9edf2;
+  --bg: #ffffff;
+  --band: #e9edf2; /* the alternate band tone: pages are white, every other band is grey */
   --surface: #ffffff;
   --ink: #14161a;
   --ink-2: #2b3445;
@@ -23,13 +24,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0e16; --surface: #121824; --ink: #e9edf5; --ink-2: #c5cddb; --muted: #94a0b4;
+    --bg: #0a0e16; --band: #121824; --surface: #121824; --ink: #e9edf5; --ink-2: #c5cddb; --muted: #94a0b4;
     --line: #232c3c; --accent: #7db4e8; --accent-soft: #12263b; --hero-bg: #00274c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a0e16; --surface: #121824; --ink: #e9edf5; --ink-2: #c5cddb; --muted: #94a0b4;
+  --bg: #0a0e16; --band: #121824; --surface: #121824; --ink: #e9edf5; --ink-2: #c5cddb; --muted: #94a0b4;
   --line: #232c3c; --accent: #7db4e8; --accent-soft: #12263b; --hero-bg: #00274c;
   color-scheme: dark;
 }
@@ -605,9 +606,9 @@ body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: col
 body > main { flex: 1 0 auto; }
 
 /* ---------- home: section tones + sticky section headings ----------
-   backgrounds use three colours only: --bg (grey), --surface (white), --hero-bg (navy) */
+   backgrounds use three colours only: --bg (white), --band (grey), --hero-bg (navy) */
 .home .section { background: var(--sec-bg, var(--bg)); }
-.home .tone-paper { --sec-bg: var(--surface); }
+.home .tone-paper { --sec-bg: var(--band); }
 .home .tone-deep {
   --sec-bg: var(--hero-bg); --ink: #eef2f8; --ink-2: #d3deeb; --muted: #a9c0d8;
   --line: rgba(255, 255, 255, .17); --accent: #a8d0f5; color: var(--ink);
@@ -636,7 +637,7 @@ body > main { flex: 1 0 auto; }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block + .block { margin-top: 0; }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:first-of-type { padding-top: 0; }
 .section:has(> .wrap > .block ~ .block, > .wrap > [data-filterable] > .block ~ .block) { padding-bottom: 0; }
-:is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:nth-child(2n+2 of .block:not([hidden])) { --sec-bg: var(--surface); }
+:is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:nth-child(2n+2 of .block:not([hidden])) { --sec-bg: var(--band); }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block > .sub-h {
   position: sticky; top: 64px; z-index: 5;
   margin: -12px 0 8px; padding: 12px 0;
@@ -746,7 +747,7 @@ main img.is-loaded { animation: img-in .35s ease both; }
   box-shadow: 0 0 0 100vmax var(--sec-bg, var(--bg)); clip-path: inset(0 -100vmax);
 }
 [data-filterable] > .year-group:nth-child(1 of .year-group:not([hidden])) { padding-top: 6px; }
-[data-filterable] > .year-group:nth-child(2n+2 of .year-group:not([hidden])) { --sec-bg: var(--surface); }
+[data-filterable] > .year-group:nth-child(2n+2 of .year-group:not([hidden])) { --sec-bg: var(--band); }
 .section:has([data-filterable] > .year-group), .block:has(> [data-filterable] > .year-group) { padding-bottom: 0; }
 [data-filterable]:has(> .year-group) ~ .empty:not([hidden]) { padding-bottom: 64px; }
 
@@ -788,7 +789,9 @@ main:has(.profile) .section:has(> .wrap > .block ~ .block) { padding-bottom: cla
 [data-filterable] > .year-group { position: relative; }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:nth-child(n+2 of .block:not([hidden]))::before,
 [data-filterable] > .year-group:nth-child(n+2 of .year-group:not([hidden]))::before {
-  content: ""; position: absolute; top: 0; left: -100vmax; right: -100vmax; border-top: 1px solid var(--line); pointer-events: none;
+  /* full-bleed by shadow, not by size: a box wider than the page would make the page scroll sideways */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line);
+  box-shadow: 0 0 0 100vmax var(--line); clip-path: inset(0 -100vmax); pointer-events: none;
 }
 main:has(.profile) .section > .wrap > .block::before { content: none; }
 .login .hint { margin: 14px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
