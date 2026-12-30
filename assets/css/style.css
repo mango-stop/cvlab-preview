@@ -1,11 +1,11 @@
 /* Computer Vision Laboratory — Changwon National University */
 :root {
-  --bg: #f5f7f9;
+  --bg: #e9edf2;
   --surface: #ffffff;
   --ink: #14161a;
   --ink-2: #2b3445;
   --muted: #5d6676;
-  --line: #e1e4e8;
+  --line: #d3d9e0;
   --accent: #004988;
   --accent-soft: #e4edf5;
   --signal: #ffffff;
@@ -773,3 +773,22 @@ main:has(.profile) .section:has(> .wrap > .block ~ .block) { padding-bottom: cla
 .roster .cnt a, .prof .cnt a { color: var(--accent); display: inline; padding: 0; }
 .roster .cnt a:hover, .prof .cnt a:hover { text-decoration: underline; }
 .prof .cnt { margin-top: 8px; }
+
+/* home About: the research-area list starts level with the intro text (its label sits in the heading band above),
+   instead of floating up beside the heading */
+@media (min-width: 861px) {
+  #about .split { grid-template-rows: auto auto 1fr; row-gap: 0; }
+  #about .split > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  #about .split > div:last-child > .eyebrow { grid-row: 2; align-self: end; }
+  #about .split > div:last-child > .areas { grid-row: 3; align-self: start; }
+}
+
+/* a hairline wherever one toned band meets the next (inner-page blocks, publication years), like between home sections */
+:is(.section > .wrap, .section > .wrap > [data-filterable]) > .block,
+[data-filterable] > .year-group { position: relative; }
+:is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:nth-child(n+2 of .block:not([hidden]))::before,
+[data-filterable] > .year-group:nth-child(n+2 of .year-group:not([hidden]))::before {
+  content: ""; position: absolute; top: 0; left: -100vmax; right: -100vmax; border-top: 1px solid var(--line); pointer-events: none;
+}
+main:has(.profile) .section > .wrap > .block::before { content: none; }
+.login .hint { margin: 14px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
