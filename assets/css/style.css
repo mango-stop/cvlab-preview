@@ -604,10 +604,10 @@ details.abs .prose { background: none; border: 0; border-left: 2px solid var(--l
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; }
 
-/* ---------- home: section tones + sticky section headings ---------- */
+/* ---------- home: section tones + sticky section headings ----------
+   backgrounds use three colours only: --bg (grey), --surface (white), --hero-bg (navy) */
 .home .section { background: var(--sec-bg, var(--bg)); }
 .home .tone-paper { --sec-bg: var(--surface); }
-.home .tone-tint { --sec-bg: var(--accent-soft); --line: color-mix(in srgb, var(--accent) 20%, transparent); }
 .home .tone-deep {
   --sec-bg: var(--hero-bg); --ink: #eef2f8; --ink-2: #d3deeb; --muted: #a9c0d8;
   --line: rgba(255, 255, 255, .17); --accent: #a8d0f5; color: var(--ink);
@@ -636,8 +636,7 @@ body > main { flex: 1 0 auto; }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block + .block { margin-top: 0; }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:first-of-type { padding-top: 0; }
 .section:has(> .wrap > .block ~ .block, > .wrap > [data-filterable] > .block ~ .block) { padding-bottom: 0; }
-:is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:nth-child(3n+2 of .block:not([hidden])) { --sec-bg: var(--surface); }
-:is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:nth-child(3n+3 of .block:not([hidden])) { --sec-bg: var(--accent-soft); --line: color-mix(in srgb, var(--accent) 20%, transparent); }
+:is(.section > .wrap, .section > .wrap > [data-filterable]) > .block:nth-child(2n+2 of .block:not([hidden])) { --sec-bg: var(--surface); }
 :is(.section > .wrap, .section > .wrap > [data-filterable]) > .block > .sub-h {
   position: sticky; top: 64px; z-index: 5;
   margin: -12px 0 8px; padding: 12px 0;
@@ -747,8 +746,7 @@ main img.is-loaded { animation: img-in .35s ease both; }
   box-shadow: 0 0 0 100vmax var(--sec-bg, var(--bg)); clip-path: inset(0 -100vmax);
 }
 [data-filterable] > .year-group:nth-child(1 of .year-group:not([hidden])) { padding-top: 6px; }
-[data-filterable] > .year-group:nth-child(3n+2 of .year-group:not([hidden])) { --sec-bg: var(--surface); }
-[data-filterable] > .year-group:nth-child(3n+3 of .year-group:not([hidden])) { --sec-bg: var(--accent-soft); --line: color-mix(in srgb, var(--accent) 20%, transparent); }
+[data-filterable] > .year-group:nth-child(2n+2 of .year-group:not([hidden])) { --sec-bg: var(--surface); }
 .section:has([data-filterable] > .year-group), .block:has(> [data-filterable] > .year-group) { padding-bottom: 0; }
 [data-filterable]:has(> .year-group) ~ .empty:not([hidden]) { padding-bottom: 64px; }
 

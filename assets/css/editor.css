@@ -146,3 +146,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 14px center; background-size: 10px 7px;
 }
+
+/* a popup keeps its solid background while hovered in edit mode (the hover tint alone would make it see-through) */
+.ed-on .popup[data-edit]:hover { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
