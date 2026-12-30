@@ -95,8 +95,13 @@
       { k: 'title', l: '제목', req: true }, { k: 'posted', l: '날짜', t: 'date' },
       { k: 'body', l: '내용', t: 'body', hint: '발표자별로 [이름] 줄 아래에 - 주제 를 적습니다.' }, { k: 'files', l: '발표 자료', t: 'files' }] },
     gallery: { label: '갤러리', fields: [
-      { k: 'title', l: '제목', req: true }, { k: 'posted', l: '날짜', t: 'date' },
-      { k: 'images', l: '사진', t: 'images' }, { k: 'body', l: '설명', t: 'body' }] },
+      { k: 'title', l: '제목', req: true, hint: '행사 이름. 예: 2026 한국소프트웨어종합학술대회(KSC2026)' },
+      { k: 'posted', l: '게시일', t: 'date' },
+      { k: 'images', l: '사진', t: 'images' },
+      { k: 'host', l: '주최', hint: '예: 한국정보과학회. 학회가 아니면 비워 두세요 (비우면 그 줄은 표시되지 않습니다).' },
+      { k: 'place', l: '장소', hint: '예: 경주화백컨벤션센터' },
+      { k: 'start', l: '일시 · 시작일', t: 'date' },
+      { k: 'end', l: '일시 · 종료일', t: 'date', hint: '하루짜리면 비워 두세요. "2026년 12월 21일(월)~23일(수)" 형식으로 자동 표시됩니다.' }] },
     publications: { label: '논문', sort: 'date', fields: [
       { k: 'type', l: '구분', t: 'select', opts: PUB_TYPES }, { k: 'title', l: '제목', req: true },
       { k: 'authors', l: '저자', hint: '쉼표로 구분. 구성원 이름이 있으면 프로필에 자동으로 연결됩니다.' },
