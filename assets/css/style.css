@@ -775,13 +775,14 @@ main:has(.profile) .section:has(> .wrap > .block ~ .block) { padding-bottom: cla
 .roster .cnt a:hover, .prof .cnt a:hover { text-decoration: underline; }
 .prof .cnt { margin-top: 8px; }
 
-/* home About: the research-area list starts level with the intro text (its label sits in the heading band above),
-   instead of floating up beside the heading */
+/* home About: the two labels (About / Research areas) share a line, and the research-area grid
+   covers exactly the height of the intro text: same top, same bottom */
 @media (min-width: 861px) {
   #about .split { grid-template-rows: auto auto 1fr; row-gap: 0; }
   #about .split > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
-  #about .split > div:last-child > .eyebrow { grid-row: 2; align-self: end; }
-  #about .split > div:last-child > .areas { grid-row: 3; align-self: start; }
+  #about .split > div:last-child > .eyebrow { grid-row: 1; }
+  #about .split > div:last-child > .areas { grid-row: 3; align-self: stretch; grid-auto-rows: 1fr; }
+  #about .prose > :last-child { margin-bottom: 0; }
 }
 
 /* a hairline wherever one toned band meets the next (inner-page blocks, publication years), like between home sections */
